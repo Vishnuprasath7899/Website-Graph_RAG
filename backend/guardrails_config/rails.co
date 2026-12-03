@@ -1,0 +1,14 @@
+define bot refuse to respond
+  "🛡️ Blocked by NVIDIA NeMo Guardrails: Your request violates safety or read-only Knowledge Graph policies."
+
+define flow self check input
+  $allowed = execute self_check_input
+  if not $allowed
+    bot refuse to respond
+    stop
+
+define flow self check output
+  $allowed = execute self_check_output
+  if not $allowed
+    bot refuse to respond
+    stop
